@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>YSF Parfums | توقيعك العطري</title>
+  
+  <!-- Fonts: Amiri for Arabic, Playfair Display & Cormorant Garamond for English -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: {
+              light: '#E8C97A',
+              DEFAULT: '#C9A84C',
+              dark: '#8B6914',
+            },
+            dark: {
+              DEFAULT: '#080705',
+              100: '#120F0A',
+              200: '#1C1810',
+              300: '#241F14',
+            },
+            cream: '#FAF6EE',
+            whatsapp: '#25D366'
+          },
+          fontFamily: {
+            amiri: ['Amiri', 'serif'],
+            playfair: ['Playfair Display', 'serif'],
+            cormorant: ['Cormorant Garamond', 'serif'],
+          },
+          backgroundImage: {
+            'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+          },
+          keyframes: {
+            marquee: {
+              '0%': { transform: 'translateX(0%)' },
+              '100%': { transform: 'translateX(-50%)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            pulse_glow: {
+              '0%, 100%': { boxShadow: '0 0 8px rgba(201,168,76,0.4)' },
+              '50%': { boxShadow: '0 0 20px rgba(201,168,76,0.8)' },
+            },
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(30px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            scrollIndicator: {
+              '0%': { opacity: '1', transform: 'translateY(0)' },
+              '100%': { opacity: '0', transform: 'translateY(15px)' },
+            },
+          },
+          animation: {
+            marquee: 'marquee 25s linear infinite',
+            float: 'float 4s ease-in-out infinite',
+            pulse_glow: 'pulse_glow 2s infinite',
+            fadeUp: 'fadeUp 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards',
+            scrollIndicator: 'scrollIndicator 1.8s ease-in-out infinite',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      cursor: none;
+      overflow-x: hidden;
+      background-color: #080705;
+    }
+    
+    /* Custom cursor hidden on touch devices */
+    @media (pointer: coarse) {
+      body { cursor: auto; }
+      .cursor-dot, .cursor-ring { display: none; }
+    }
+
+    /* Grain overlay texture */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9998;
+      opacity: 0.35;
+    }
+
+    .cursor-dot {
+      width: 6px; height: 6px;
+      background: #C9A84C;
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 99999;
+      transform: translate(-50%, -50%);
+      transition: width 0.2s, height 0.2s, background 0.2s;
+    }
+    .cursor-ring {
+      width: 32px; height: 32px;
+      border: 1px solid rgba(201,168,76,0.6);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 99998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.08s linear, width 0.3s, height 0.3s, border-color 0.3s;
+    }
+
+    /* Magnetic effect on hover */
+    .magnetic-area:hover ~ .cursor-ring {
+      width: 48px;
+      height: 48px;
+      border-color: #E8C97A;
+      background: rgba(201,168,76,0.05);
+    }
+
+    /* Smooth scrolling for anchor links */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Language direction specific tweaks */
+    html[dir="ltr"] .ltr-flip {
+      transform: scaleX(-1);
+    }
+    html[dir="ltr"] .marquee-container {
+      direction: ltr;
+    }
+
+    /* Fade-up reveal base */
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity 0.8s cubic-bezier(0.23, 1, 0.32, 1), transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Parallax simple effect */
+    .parallax-bg {
+      will-change: transform;
+    }
+  </style>
+</head>
+<body class="bg-dark text-cream font-amiri antialiased selection:bg-gold selection:text-dark">
+
+  <!-- Custom Cursor Elements -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Language Switcher (Fixed, high z-index) -->
+  <div class="fixed top-6 right-6 ltr:right-auto ltr:left-6 z-[9000] flex gap-1 bg-dark/80 border border-gold/20 rounded-full p-1 backdrop-blur-xl shadow-lg">
+    <button onclick="switchLang('ar')" id="btn-ar" class="px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase transition-all duration-300 bg-gold text-dark shadow-[0_0_15px_rgba(201,168,76,0.3)]">عربي</button>
+    <button onclick="switchLang('en')" id="btn-en" class="px-4 py-1.5 rounded-full text-xs font-cormorant tracking-widest text-gold/70 hover:text-gold transition-all duration-300">EN</button>
+  </div>
+
+  <!-- Navigation -->
+  <nav id="navbar" class="fixed top-0 w-full z-[8000] px-6 md:px-16 h-20 flex items-center justify-between transition-all duration-500 border-b border-transparent">
+    <div class="text-2xl font-playfair font-bold text-gold tracking-widest uppercase">YSF <span class="text-white font-light">Parfums</span></div>
+    <ul class="hidden md:flex gap-8 text-sm">
+      <li><a href="#about" class="text-cream/70 hover:text-gold transition-colors tracking-widest uppercase pb-1 border-b border-transparent hover:border-gold">من نحن</a></li>
+      <li><a href="#collection" class="text-cream/70 hover:text-gold transition-colors tracking-widest uppercase pb-1 border-b border-transparent hover:border-gold">المجموعة</a></li>
+      <li><a href="#testimonials" class="text-cream/70 hover:text-gold transition-colors tracking-widest uppercase pb-1 border-b border-transparent hover:border-gold">آراء العملاء</a></li>
+    </ul>
+    <a href="#collection" class="hidden md:flex px-5 py-2 border border-gold/60 text-gold hover:bg-gold hover:text-dark transition-all text-xs tracking-[0.2em] uppercase rounded-full magnetic-area">تسوق</a>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="relative h-screen min-h-[700px] flex items-center overflow-hidden">
+    <!-- Parallax Background Image -->
+    <div class="absolute inset-0 z-0 parallax-bg" id="heroParallax">
+      <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=1920&q=80" alt="Luxury Perfume Background" class="w-full h-full object-cover filter brightness-[0.35] scale-110">
+      <div class="absolute inset-0 bg-gradient-to-r from-dark/90 via-dark/50 to-transparent ltr:from-transparent ltr:via-dark/50 ltr:to-dark/90"></div>
+    </div>
+
+    <!-- Floating particles effect (CSS-based simulated) -->
+    <div class="absolute inset-0 z-[1] pointer-events-none">
+      <div class="absolute top-1/4 left-1/4 w-1 h-1 bg-gold/40 rounded-full animate-float" style="animation-delay: 0s;"></div>
+      <div class="absolute top-1/3 right-1/3 w-2 h-2 bg-gold/20 rounded-full animate-float" style="animation-delay: 1.2s;"></div>
+      <div class="absolute bottom-1/4 left-1/2 w-1.5 h-1.5 bg-gold/30 rounded-full animate-float" style="animation-delay: 0.7s;"></div>
+    </div>
+
+    <div class="relative z-10 px-6 md:px-24 max-w-5xl w-full">
+      <div class="flex items-center gap-4 mb-8 reveal">
+        <div class="w-16 h-px bg-gold"></div>
+        <span class="text-gold font-cormorant text-xs tracking-[0.3em] uppercase">The Essence of Luxury</span>
+      </div>
+      <h1 class="title-font text-5xl md:text-8xl font-bold leading-tight mb-8 reveal" data-en="Your scent defines your <em>presence</em>" style="animation-delay: 0.1s;">
+        عطرك يحدد <em class="text-gold not-italic font-light">حضورك</em>
+      </h1>
+      <p class="text-cream/70 text-lg md:text-xl leading-relaxed mb-10 max-w-xl reveal" data-en="Crafted for those who understand that identity is invisible but unforgettable. Experience a fragrance that speaks before you do." style="animation-delay: 0.2s;">
+        صُنع لأولئك الذين يدركون أن الهوية غير مرئية لكنها لا تُنسى. جرب عطراً يتحدث قبلك.
+      </p>
+      <div class="flex flex-wrap gap-5 reveal" style="animation-delay: 0.3s;">
+        <a href="#collection" class="group relative px-10 py-4 bg-gradient-to-br from-gold-light to-gold-dark text-dark font-bold text-sm tracking-widest uppercase overflow-hidden transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_15px_40px_rgba(201,168,76,0.4)] rounded-full magnetic-area">
+          <span class="relative z-10" data-en="Explore Collection">استكشف المجموعة</span>
+          <div class="absolute inset-0 bg-white/20 translate-x-[-100%] skew-x-[-15deg] group-hover:translate-x-[100%] transition-transform duration-700"></div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2">
+      <span class="text-[10px] text-gold/60 tracking-widest uppercase font-cormorant">Scroll</span>
+      <div class="w-5 h-8 border border-gold/40 rounded-full flex justify-center pt-1">
+        <div class="w-1.5 h-1.5 bg-gold rounded-full animate-scrollIndicator"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Marquee Strip -->
+  <div class="bg-gradient-to-r from-gold-dark via-gold to-gold-dark overflow-hidden py-3 relative z-10">
+    <div class="flex w-[200%] animate-marquee">
+      <div class="flex-1 flex justify-around items-center text-dark font-bold text-xs tracking-widest uppercase whitespace-nowrap">
+        <span>✦ عطور أصلية 100%</span>
+        <span>✦ توصيل فاخر</span>
+        <span>✦ جودة فرنسية</span>
+        <span>✦ +10K عميل</span>
+        <span>✦ 100% Authentic</span>
+        <span>✦ French Quality</span>
+      </div>
+      <div class="flex-1 flex justify-around items-center text-dark font-bold text-xs tracking-widest uppercase whitespace-nowrap">
+        <span>✦ عطور أصلية 100%</span>
+        <span>✦ توصيل فاخر</span>
+        <span>✦ جودة فرنسية</span>
+        <span>✦ +10K عميل</span>
+        <span>✦ 100% Authentic</span>
+        <span>✦ French Quality</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- About Section -->
+  <section id="about" class="py-32 px-6 md:px-24 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
+    <div class="relative h-[500px] md:h-[650px] reveal">
+      <img src="https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=800&q=80" alt="Ingredients" class="absolute w-3/4 h-5/6 top-0 rtl:right-0 ltr:left-0 object-cover grayscale-[15%] rounded-lg shadow-2xl">
+      <img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?q=80&w=870&auto=format&fit=crop" alt="Making of Perfume" class="absolute w-1/2 h-1/2 bottom-0 rtl:left-0 ltr:right-0 object-cover border-4 border-dark rounded-lg shadow-xl">
+      <div class="absolute -bottom-6 rtl:-right-6 ltr:-left-6 w-32 h-32 bg-gold rounded-full flex flex-col items-center justify-center text-dark shadow-2xl animate-float">
+        <span class="font-playfair font-bold text-3xl">10</span>
+        <span class="text-[10px] tracking-widest uppercase font-cormorant text-center leading-tight mt-1" data-en="Years of<br>Excellence">سنوات من<br>التميز</span>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="flex items-center gap-4 mb-4">
+        <div class="w-10 h-px bg-gold-dark"></div>
+        <span class="text-gold text-xs tracking-[0.2em] uppercase font-cormorant">Our Heritage</span>
+      </div>
+      <h2 class="title-font text-4xl md:text-5xl font-bold text-cream mb-6 leading-tight" data-en="The Art of Perfumery">فن صناعة العطور</h2>
+      <p class="text-cream/60 text-lg leading-relaxed mb-10" data-en="Every bottle is a masterpiece, crafted with the finest ingredients sourced from around the world. We believe that a perfume is more than a scent; it is an invisible garment that dresses the soul.">
+        كل زجاجة هي تحفة فنية، مصنوعة من أجود المكونات المستوردة من جميع أنحاء العالم. نعتقد أن العطر هو أكثر من مجرد رائحة؛ إنه ثوب غير مرئي يكسو الروح ويعبر عن شخصيتك.
+      </p>
+      <div class="grid grid-cols-3 border-t border-r rtl:border-l rtl:border-r-0 border-gold/10">
+        <div class="p-6 border-b border-l rtl:border-r rtl:border-l-0 border-gold/10">
+          <div class="text-gold font-playfair text-4xl font-bold mb-1">50+</div>
+          <div class="text-xs text-cream/50 tracking-widest uppercase" data-en="Fragrances">عطر فريد</div>
+        </div>
+        <div class="p-6 border-b border-l rtl:border-r rtl:border-l-0 border-gold/10">
+          <div class="text-gold font-playfair text-4xl font-bold mb-1">10k</div>
+          <div class="text-xs text-cream/50 tracking-widest uppercase" data-en="Clients">عميل سعيد</div>
+        </div>
+        <div class="p-6 border-b border-l rtl:border-r rtl:border-l-0 border-gold/10">
+          <div class="text-gold font-playfair text-4xl font-bold mb-1">100%</div>
+          <div class="text-xs text-cream/50 tracking-widest uppercase" data-en="Authentic">أصلي</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collection Section -->
+  <section id="collection" class="py-32 bg-dark-100 relative">
+    <div class="text-center mb-20 px-6 reveal">
+      <div class="flex items-center justify-center gap-4 mb-4">
+        <div class="w-10 h-px bg-gold-dark"></div>
+        <span class="text-gold text-xs tracking-[0.2em] uppercase font-cormorant">Exclusive Selection</span>
+        <div class="w-10 h-px bg-gold-dark"></div>
+      </div>
+      <h2 class="title-font text-4xl md:text-5xl font-bold text-cream" data-en="Our Signature Collection">مجموعتنا المميزة</h2>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-10">
+      
+      <!-- Product 1: Best Seller -->
+      <div class="group bg-dark-200 border border-gold/10 hover:border-gold/40 transition-all duration-500 rounded-lg overflow-hidden reveal magnetic-area">
+        <div class="relative h-[420px] overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1610461888750-10bfc601b874?q=80&w=399&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 grayscale-[30%] group-hover:grayscale-0">
+          <div class="absolute top-4 rtl:right-4 ltr:left-4 bg-gold/90 backdrop-blur text-dark text-[10px] font-bold px-3 py-1 tracking-widest uppercase rounded-full animate-pulse_glow" data-en="Best Seller">الأكثر مبيعاً</div>
+        </div>
+        <div class="p-8">
+          <div class="text-gold-dark text-xs tracking-[0.2em] mb-2 font-cormorant">N° 01</div>
+          <h3 class="title-font text-2xl font-bold text-cream mb-1">Oud Majestueux</h3>
+          <p class="text-gold text-sm italic font-cormorant mb-4">Woody / Oriental</p>
+          <div class="flex gap-2 mb-6">
+            <span class="px-3 py-1 border border-gold/20 text-xs text-cream/60 rounded-full">Oud</span>
+            <span class="px-3 py-1 border border-gold/20 text-xs text-cream/60 rounded-full">Rose</span>
+            <span class="px-3 py-1 border border-gold/20 text-xs text-cream/60 rounded-full">Amber</span>
+          </div>
+          <div class="flex justify-between items-center border-t border-gold/10 pt-6">
+            <div class="text-gold font-playfair font-bold text-3xl">30 <span class="text-sm font-normal text-cream/50">MAD</span></div>
+            <a href="https://wa.me/212609935413?text=أريد طلب عطر Oud Majestueux" target="_blank" class="flex items-center gap-2 text-whatsapp border border-whatsapp/30 px-5 py-2 rounded-full hover:bg-whatsapp hover:text-white transition-all text-xs tracking-wider magnetic-area">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.884-.788-1.48-1.76-1.653-2.057-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.436-9.887 9.888-9.887 5.452 0 9.888 4.437 9.888 9.887 0 5.45-4.436 9.888-9.888 9.888m0-21.785C5.373 0 0 5.373 0 12c0 2.1.546 4.14 1.588 5.912L.2 23.8l6.054-1.294A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+              <span data-en="Order">اطلب الآن</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="group bg-dark-200 border border-gold/10 hover:border-gold/40 transition-all duration-500 rounded-lg overflow-hidden reveal magnetic-area">
+        <div class="relative h-[420px] overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 grayscale-[30%] group-hover:grayscale-0">
+        </div>
+        <div class="p-8">
+          <div class="text-gold-dark text-xs tracking-[0.2em] mb-2 font-cormorant">N° 02</div>
+          <h3 class="title-font text-2xl font-bold text-cream mb-1">Velvet Bloom</h3>
+          <p class="text-gold text-sm italic font-cormorant mb-4">Floral / Fresh</p>
+          <div class="flex gap-2 mb-6">
+            <span class="px-3 py-1 border border-gold/20 text-xs text-cream/60 rounded-full">Jasmine</span>
+            <span class="px-3 py-1 border border-gold/20 text-xs text-cream/60 rounded-full">Vanilla</span>
+          </div>
+          <div class="flex justify-between items-center border-t border-gold/10 pt-6">
+            <div class="text-gold font-playfair font-bold text-3xl">30 <span class="text-sm font-normal text-cream/50">MAD</span></div>
+            <a href="https://wa.me/212609935413?text=أريد طلب عطر Velvet Bloom" target="_blank" class="flex items-center gap-2 text-whatsapp border border-whatsapp/30 px-5 py-2 rounded-full hover:bg-whatsapp hover:text-white transition-all text-xs tracking-wider magnetic-area">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12c0 2.1.546 4.14 1.588 5.912L.2 23.8l6.054-1.294A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.785c-1.98 0-3.92-.57-5.57-1.64l-.4-.24-3.94.84.87-3.83-.25-.4A9.86 9.86 0 0 1 2.15 12c0-5.45 4.44-9.89 9.89-9.89 5.45 0 9.89 4.44 9.89 9.89 0 5.45-4.44 9.89-9.89 9.89z"/></svg>
+              <span data-en="Order">اطلب الآن</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3: Limited Edition -->
+      <div class="group bg-dark-200 border border-gold/10 hover:border-gold/40 transition-all duration-500 rounded-lg overflow-hidden reveal magnetic-area">
+        <div class="relative h-[420px] overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1547887537-6158d64c35b3?q=80&w=387&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 grayscale-[30%] group-hover:grayscale-0">
+          <div class="absolute top-4 rtl:right-4 ltr:left-4 bg-dark/90 backdrop-blur text-gold border border-gold/40 text-[10px] font-bold px-3 py-1 tracking-widest uppercase rounded-full animate-pulse_glow" data-en="Limited">إصدار محدود</div>
+        </div>
+        <div class="p-8">
+          <div class="text-gold-dark text-xs tracking-[0.2em] mb-2 font-cormorant">N° 03</div>
+          <h3 class="title-font text-2xl font-bold text-cream mb-1">Noir Absolu</h3>
+          <p class="text-gold text-sm italic font-cormorant mb-4">Spicy / Leather</p>
+          <div class="flex gap-2 mb-6">
+            <span class="px-3 py-1 border border-gold/20 text-xs text-cream/60 rounded-full">Leather</span>
+            <span class="px-3 py-1 border border-gold/20 text-xs text-cream/60 rounded-full">Pepper</span>
+          </div>
+          <div class="flex justify-between items-center border-t border-gold/10 pt-6">
+            <div class="text-gold font-playfair font-bold text-3xl">30 <span class="text-sm font-normal text-cream/50">MAD</span></div>
+            <a href="https://wa.me/212609935413?text=أريد طلب عطر Noir Absolu" target="_blank" class="flex items-center gap-2 text-whatsapp border border-whatsapp/30 px-5 py-2 rounded-full hover:bg-whatsapp hover:text-white transition-all text-xs tracking-wider magnetic-area">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12c0 2.1.546 4.14 1.588 5.912L.2 23.8l6.054-1.294A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.785c-1.98 0-3.92-.57-5.57-1.64l-.4-.24-3.94.84.87-3.83-.25-.4A9.86 9.86 0 0 1 2.15 12c0-5.45 4.44-9.89 9.89-9.89 5.45 0 9.89 4.44 9.89 9.89 0 5.45-4.44 9.89-9.89 9.89z"/></svg>
+              <span data-en="Order">اطلب الآن</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section id="testimonials" class="py-32 bg-dark relative">
+    <div class="text-center mb-16 px-6 reveal">
+      <div class="flex items-center justify-center gap-4 mb-4">
+        <div class="w-10 h-px bg-gold-dark"></div>
+        <span class="text-gold text-xs tracking-[0.2em] uppercase font-cormorant">Testimonials</span>
+        <div class="w-10 h-px bg-gold-dark"></div>
+      </div>
+      <h2 class="title-font text-4xl md:text-5xl font-bold text-cream" data-en="What Our Clients Say">ماذا يقول عملاؤنا</h2>
+    </div>
+    <div class="max-w-4xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div class="bg-dark-200 border border-gold/10 p-8 rounded-lg reveal">
+        <p class="text-cream/70 italic mb-6">"أكثر عطر ثبات وجودة جربته. أشعر بالفخامة طوال اليوم."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-gold/20 rounded-full"></div>
+          <div>
+            <div class="text-gold font-bold text-sm">ليلى أحمد</div>
+            <div class="text-xs text-cream/40">الدار البيضاء</div>
+          </div>
+        </div>
+      </div>
+      <div class="bg-dark-200 border border-gold/10 p-8 rounded-lg reveal">
+        <p class="text-cream/70 italic mb-6">"التوصيل كان فاخراً والتغليف يفوق الوصف. شكراً YSF على هذا الإبداع."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-gold/20 rounded-full"></div>
+          <div>
+            <div class="text-gold font-bold text-sm">كريم بناني</div>
+            <div class="text-xs text-cream/40">مراكش</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Luxury Quote Section -->
+  <section class="h-[450px] relative flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1587403277749-0d05a81eabac?auto=format&fit=crop&w=1920&q=80')] bg-cover bg-center bg-fixed filter brightness-[0.45] grayscale-[10%]"></div>
+    <div class="relative z-10 text-center px-6 reveal">
+      <h2 class="title-font text-3xl md:text-5xl italic text-cream leading-relaxed mb-6" data-en="“A perfume is an intimate object, it is the reflector of the heart.”">
+        "العطر هو شيء حميم، إنه مرآة للقلب."
+      </h2>
+      <div class="text-gold tracking-[0.3em] text-sm uppercase font-cormorant">Emanuel Ungaro</div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark-200 border-t border-gold/10 pt-20 pb-8">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+      <div class="col-span-1 md:col-span-2">
+        <div class="text-3xl font-playfair font-bold text-gold tracking-widest uppercase mb-6">YSF <span class="text-white font-light">Parfums</span></div>
+        <p class="text-cream/50 text-sm leading-relaxed max-w-sm mb-8" data-en="Luxury perfumery offering unique and authentic fragrances, crafted with passion to define your signature presence.">
+          عطور فاخرة تقدم روائح فريدة وأصيلة، صُنعت بشغف لتحديد حضورك المميز.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-gold text-xs tracking-widest uppercase mb-6 font-cormorant" data-en="Quick Links">روابط سريعة</h4>
+        <ul class="space-y-4 text-cream/70 text-sm">
+          <li><a href="#about" class="hover:text-gold transition-colors">من نحن</a></li>
+          <li><a href="#collection" class="hover:text-gold transition-colors">المجموعة</a></li>
+          <li><a href="#" class="hover:text-gold transition-colors">الشروط والأحكام</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-gold text-xs tracking-widest uppercase mb-6 font-cormorant" data-en="Contact Us">تواصل معنا</h4>
+        <ul class="space-y-4 text-cream/70 text-sm">
+          <li class="flex items-center gap-2">
+            <span class="text-gold font-bold">WA:</span> <span dir="ltr">+212 609 935 413</span>
+          </li>
+          <li class="flex items-center gap-2">
+            <span class="text-gold font-bold">IG:</span> @YSF_Parfums
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-6 pt-8 border-t border-gold/5 flex flex-col md:flex-row justify-between items-center text-xs text-cream/40">
+      <p>&copy; 2026 YSF Parfums. All Rights Reserved.</p>
+      <p class="mt-2 md:mt-0">Designed with luxury in mind.</p>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/212609935413?text=مرحباً، أريد الاستفسار عن العطور" target="_blank" class="fixed bottom-8 rtl:left-8 ltr:right-8 z-[7000] w-14 h-14 bg-gradient-to-br from-whatsapp to-[#128C7E] rounded-full flex items-center justify-center shadow-[0_8px_30px_rgba(37,211,102,0.5)] hover:scale-110 transition-transform duration-300 animate-float magnetic-area">
+    <svg class="w-7 h-7 fill-white" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12c0 2.1.546 4.14 1.588 5.912L.2 23.8l6.054-1.294A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.785c-1.98 0-3.92-.57-5.57-1.64l-.4-.24-3.94.84.87-3.83-.25-.4A9.86 9.86 0 0 1 2.15 12c0-5.45 4.44-9.89 9.89-9.89 5.45 0 9.89 4.44 9.89 9.89 0 5.45-4.44 9.89-9.89 9.89z"/></svg>
+  </a>
+
+  <script>
+    (function() {
+      // Custom Cursor with Magnetic Effect
+      const cursorDot = document.getElementById('cursorDot');
+      const cursorRing = document.getElementById('cursorRing');
+      let mouseX = window.innerWidth / 2;
+      let mouseY = window.innerHeight / 2;
+      let ringX = mouseX;
+      let ringY = mouseY;
+
+      document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        cursorDot.style.left = mouseX + 'px';
+        cursorDot.style.top = mouseY + 'px';
+      });
+
+      function animateRing() {
+        ringX += (mouseX - ringX) * 0.12;
+        ringY += (mouseY - ringY) * 0.12;
+        cursorRing.style.left = ringX + 'px';
+        cursorRing.style.top = ringY + 'px';
+        requestAnimationFrame(animateRing);
+      }
+      animateRing();
+
+      // Magnetic hover for elements with .magnetic-area
+      document.querySelectorAll('.magnetic-area').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          cursorDot.style.transform = 'translate(-50%, -50%) scale(1.6)';
+          cursorRing.style.transform = 'translate(-50%, -50%) scale(1.4)';
+          cursorRing.style.borderColor = '#E8C97A';
+        });
+        el.addEventListener('mouseleave', () => {
+          cursorDot.style.transform = 'translate(-50%, -50%) scale(1)';
+          cursorRing.style.transform = 'translate(-50%, -50%) scale(1)';
+          cursorRing.style.borderColor = 'rgba(201,168,76,0.6)';
+        });
+      });
+
+      // Navbar scroll effect
+      window.addEventListener('scroll', () => {
+        const nav = document.getElementById('navbar');
+        if (window.scrollY > 50) {
+          nav.classList.add('bg-dark/90', 'backdrop-blur-xl', 'border-gold/10');
+        } else {
+          nav.classList.remove('bg-dark/90', 'backdrop-blur-xl', 'border-gold/10');
+        }
+      });
+
+      // Intersection Observer for reveal animations
+      const revealElements = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.15, rootMargin: "0px 0px -50px 0px" });
+      revealElements.forEach(el => observer.observe(el));
+
+      // Simple Parallax for Hero
+      const heroParallax = document.getElementById('heroParallax');
+      window.addEventListener('scroll', () => {
+        if (heroParallax) {
+          const scrolled = window.pageYOffset;
+          heroParallax.style.transform = `translateY(${scrolled * 0.4}px)`;
+        }
+      });
+
+      // Language Switcher
+      const htmlTag = document.documentElement;
+      const btnAr = document.getElementById('btn-ar');
+      const btnEn = document.getElementById('btn-en');
+
+      window.switchLang = function(lang) {
+        if (lang === 'en') {
+          htmlTag.setAttribute('dir', 'ltr');
+          htmlTag.setAttribute('lang', 'en');
+          btnEn.classList.replace('text-gold/70', 'bg-gold');
+          btnEn.classList.add('text-dark', 'shadow-[0_0_15px_rgba(201,168,76,0.3)]');
+          btnAr.classList.replace('bg-gold', 'text-gold/70');
+          btnAr.classList.remove('text-dark', 'shadow-[0_0_15px_rgba(201,168,76,0.3)]');
+
+          document.querySelectorAll('[data-en]').forEach(el => {
+            if (!el.hasAttribute('data-ar')) {
+              el.setAttribute('data-ar', el.innerHTML);
+            }
+            el.innerHTML = el.getAttribute('data-en');
+          });
+        } else {
+          htmlTag.setAttribute('dir', 'rtl');
+          htmlTag.setAttribute('lang', 'ar');
+          btnAr.classList.replace('text-gold/70', 'bg-gold');
+          btnAr.classList.add('text-dark', 'shadow-[0_0_15px_rgba(201,168,76,0.3)]');
+          btnEn.classList.replace('bg-gold', 'text-gold/70');
+          btnEn.classList.remove('text-dark', 'shadow-[0_0_15px_rgba(201,168,76,0.3)]');
+
+          document.querySelectorAll('[data-ar]').forEach(el => {
+            el.innerHTML = el.getAttribute('data-ar');
+          });
+        }
+      };
+
+      // Set initial AR texts
+      document.querySelectorAll('[data-en]').forEach(el => {
+        if (!el.hasAttribute('data-ar')) {
+          el.setAttribute('data-ar', el.innerHTML);
+        }
+      });
+
+      // Trigger initial reveals already visible
+      setTimeout(() => {
+        revealElements.forEach(el => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight) {
+            el.classList.add('visible');
+          }
+        });
+      }, 100);
+    })();
+  </script>
+</body>
+</html>
